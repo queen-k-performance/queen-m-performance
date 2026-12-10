@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="QUEEN M PERFORMANCE: diario nutrizionale e fitness personale.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>QUEEN M PERFORMANCE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111014;--panel:#1d1921;--panel2:#28212d;--pink:#f08ab8;--pink2:#ffb4d2;--muted:#b9acba;--line:#3a303e;--white:#fff8fc}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 90% 0%,#382238 0,transparent 34%),var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .brand{font-weight:900;letter-spacing:1.8px;color:var(--pink2);font-size:21px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.2px;margin-top:3px}
+    .crown{font-size:28px}.hero{padding:22px;border:1px solid #55394e;border-radius:22px;background:linear-gradient(135deg,#30202e,#1b1720 70%);margin-bottom:16px}
+    h1{font-size:25px;margin:0 0 7px} h2{font-size:17px;margin:0 0 14px} p{line-height:1.45}
+    .muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}
+    .metric{font-size:27px;font-weight:800;margin:7px 0 2px}.label{font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+    .section{margin-top:18px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}
+    input,select,textarea{width:100%;border:1px solid var(--line);background:#131116;color:var(--white);border-radius:11px;padding:12px;font:inherit;min-width:0}
+    textarea{min-height:74px;resize:vertical}.full{grid-column:1/-1}
+    button{border:0;border-radius:12px;background:var(--pink);color:#24121d;font-weight:800;padding:12px 15px;font:inherit;cursor:pointer}
+    button.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}button.small{padding:7px 10px;font-size:12px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.notice{font-size:12px;color:var(--muted);background:#17141a;padding:12px;border-radius:12px;border:1px solid var(--line)}
+    .list{display:grid;gap:8px}.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .entry:last-child{border:0}.entry small{color:var(--muted);display:block}.entry button{flex:none}
+    .pill{display:inline-block;background:#44283b;color:#ffc2dc;padding:5px 9px;border-radius:99px;font-size:12px}
+    .footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}
+    @media(max-width:480px){.grid{gap:9px}.card{padding:13px}.metric{font-size:23px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding-left:13px;padding-right:13px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">QUEEN M PERFORMANCE</div><div class="sub">TRAIN SMART · FUEL STRONG</div></div>
+    <div class="crown" aria-hidden="true">♛</div>
+  </header>
+
+  <section class="hero">
+    <span class="pill">LA TUA AREA PERSONALE</span>
+    <h1 id="greeting">Benvenuta, Marika.</h1>
+    <p class="muted" id="todayText">Il tuo percorso, un giorno alla volta.</p>
+    <p style="margin-bottom:0">Allenamento abituale: <strong id="habitTime">11:00</strong> · Primo pasto: <strong id="habitMeal">Pranzo</strong></p>
+  </section>
+
+  <section class="card section" id="history"><h2>♛ Il tuo storico</h2><label for="historyDate">Giornata da consultare o modificare</label><input id="historyDate" type="date"><div class="actions"><button class="secondary" id="prevDay">← Giorno prima</button><button class="secondary" id="nextDay">Giorno dopo →</button><button id="goToday">Oggi</button></div><p id="dateNotice" class="notice"></p><label for="savedDates">Giornate con registrazioni</label><select id="savedDates"><option value="">Seleziona</option></select></section>
+  <div class="grid">
+    <div class="card"><div class="label">Calorie introdotte</div><div class="metric" id="intake">0</div><div class="muted">kcal della giornata</div></div>
+    <div class="card"><div class="label">Calorie consumate</div><div class="metric" id="burn">Da inserire</div><div class="muted">stima giornaliera Fitbit o manuale</div></div>
+    <div class="card"><div class="label">Proteine</div><div class="metric" id="protein">0 g</div><div class="muted">della giornata</div></div>
+    <div class="card"><div class="label">Carboidrati</div><div class="metric" id="carbs">0 g</div></div><div class="card"><div class="label">Grassi</div><div class="metric" id="fat">0 g</div></div><div class="card"><div class="label">Peso</div><div class="metric" id="weightMetric">-- kg</div><div class="muted">rilevazione della giornata</div></div>
+  </div>
+
+  <p class="notice">* Totale parziale: alcuni pasti precedenti non contengono tutti i macronutrienti. I valori dell’archivio sono stime modificabili; usa le etichette dei prodotti quando disponibili.</p>
+  <section class="card section">
+    <h2>＋ Registra un pasto</h2>
+    <div class="formgrid">
+      <div class="full"><label for="food">Archivio alimentare (valori indicativi per 100 g)</label><select id="food"><option value="">Inserimento manuale</option></select></div><div class="full"><label for="grams">Quantità (g)</label><input id="grams" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label for="mealName">Pasto / alimento</label><input id="mealName" placeholder="Es. pranzo post-WOD"></div>
+      <div><label for="mealType">Momento</label><select id="mealType"><option>Pranzo</option><option>Colazione</option><option>Spuntino</option><option>Cena</option><option>Altro</option></select></div>
+      <div><label for="mealKcal">Calorie (kcal)</label><input id="mealKcal" type="number" min="0" inputmode="numeric" placeholder="450"></div>
+      <div><label for="mealProtein">Proteine (g)</label><input id="mealProtein" type="number" min="0" inputmode="decimal" placeholder="35"></div>
+      <div><label for="mealCarbs">Carboidrati (g)</label><input id="mealCarbs" type="number" min="0" step="0.1"></div><div><label for="mealFat">Grassi (g)</label><input id="mealFat" type="number" min="0" step="0.1"></div><div class="full"><button id="addMeal">Salva pasto</button></div>
+    </div>
+    <div class="section"><h2 style="margin-bottom:8px">Pasti della giornata</h2><div class="list" id="mealList"><p class="muted">Non hai ancora registrato pasti.</p></div></div>
+  </section>
+
+  <section class="card section">
+    <h2>＋ Registra allenamento</h2>
+    <div class="formgrid">
+      <div><label for="wodName">Allenamento</label><input id="wodName" placeholder="Es. WOD CrossFit"></div>
+      <div><label for="wodTime">Orario</label><input id="wodTime" type="time" value="11:00"></div>
+      <div><label for="wodDuration">Durata (minuti)</label><input id="wodDuration" type="number" min="0" placeholder="60"></div>
+      <div><label for="wodFeel">Come ti sei sentita?</label><select id="wodFeel"><option>Energica</option><option>Bene</option><option>Faticoso</option><option>Molto faticoso</option></select></div>
+      <div class="full"><button id="addWod">Salva WOD</button></div>
+    </div>
+    <div class="list section" id="wodList"><p class="muted">Nessun WOD registrato per questa giornata.</p></div>
+  </section>
+
+  <section class="card section">
+    <h2>＋ Peso e consumo energetico</h2>
+    <div class="formgrid">
+      <div><label for="weight">Peso (kg)</label><input id="weight" type="number" step="0.1" min="0" placeholder="60.0"></div>
+      <div><label for="burnInput">Calorie consumate totali (kcal)</label><input id="burnInput" type="number" min="0" placeholder="Es. 2200"></div>
+      <div class="full"><button id="saveMetrics">Salva rilevazioni</button><p class="muted">Svuota un campo e salva per eliminare la relativa rilevazione.</p></div>
+    </div>
+    <p class="notice">Il consumo calorico è una stima. In questa versione il dato Fitbit non viene ancora importato automaticamente: puoi inserirlo manualmente. Non usare il numero dell'orologio come misura esatta del deficit.</p>
+  </section>
+
+  <section class="card section">
+    <h2>⏱ Digiuno intermittente</h2>
+    <p class="muted" id="fastStatus">Nessun digiuno in corso.</p>
+    <div class="actions"><button id="startFast">Inizia digiuno</button><button class="secondary" id="endFast">Termina digiuno</button></div>
+  </section>
+
+  <section class="card section">
+    <h2>Il tuo check-in</h2>
+    <div class="formgrid">
+      <div><label for="energy">Energia</label><select id="energy"><option>Alta</option><option>Buona</option><option>Media</option><option>Bassa</option></select></div>
+      <div><label for="recovery">Recupero</label><select id="recovery"><option>Buono</option><option>Discreto</option><option>Scarso</option></select></div>
+      <div class="full"><label for="notes">Note della giornata</label><textarea id="notes" placeholder="Fame, stress, sonno, sensazioni..."></textarea></div>
+      <div class="full"><button id="saveCheckin">Salva check-in</button> <button class="secondary" id="deleteCheckin">Elimina check-in</button></div>
+    </div>
+  </section>
+
+  <section class="card section"><h2>Riepilogo e andamento</h2><label for="period">Periodo rispetto alla giornata selezionata</label><select id="period"><option value="7">Ultimi 7 giorni</option><option value="30">Ultimi 30 giorni</option></select><div id="periodSummary"></div><h2 style="margin-top:16px">Andamento del peso (kg)</h2><div id="weightChart"></div><p class="notice">Le giornate senza registrazioni non sono considerate misurazioni a zero. I totali dei macronutrienti sono parziali se mancano valori.</p><h2>Allenamenti del periodo</h2><div id="periodWods"></div><h2 style="margin-top:16px">Digiuni conclusi nel periodo</h2><div id="periodFasts"></div></section><section class="card section"><h2>Impostazioni personali e backup</h2><div class="formgrid"><div><label for="settingTime">Orario abituale</label><input id="settingTime" type="time"></div><div><label for="settingMeal">Primo pasto</label><input id="settingMeal"></div></div><div class="actions"><button id="saveSettings">Salva preferenze</button><button class="secondary" id="exportData">Esporta backup</button></div><label for="importData" style="margin-top:12px">Ripristina da backup JSON (sostituisce i dati di questa app)</label><input id="importData" type="file" accept=".json,application/json"><p class="notice">Conserva i backup in una cartella privata. Non caricarli su GitHub.</p></section><div class="footer">QUEEN M PERFORMANCE · Versione 2.1 · I dati sono salvati in questo browser su questo dispositivo.</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+$('todayText').textContent = today.charAt(0).toUpperCase()+today.slice(1);
+const key = 'queen-m-v1';
+let data = JSON.parse(localStorage.getItem(key) || '{"days":{},"fastStart":null}');
+const localNow = new Date();
+const todayKey = [localNow.getFullYear(),String(localNow.getMonth()+1).padStart(2,'0'),String(localNow.getDate()).padStart(2,'0')].join('-');
+let dayKey=todayKey;
+const emptyDay=()=>({meals:[],wods:[],weight:null,burn:null,checkin:null});
+const day = () => data.days[dayKey] || emptyDay();
+const ensureDay=()=>data.days[dayKey] ||= emptyDay();
+function shiftDate(k,n){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function changeDay(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k>todayKey||!Number.isFinite(Date.parse(k)))return;dayKey=k;['mealName','grams','food','mealKcal','mealProtein','mealCarbs','mealFat','wodName','wodDuration'].forEach(id=>$(id).value='');loadFields();render();}
+function loadFields(){const d=day();$('weight').value=d.weight??'';$('burnInput').value=d.burn??'';$('energy').value=d.checkin?.energy||'Alta';$('recovery').value=d.checkin?.recovery||'Buono';$('notes').value=d.checkin?.notes||'';$('wodTime').value=$('settingTime').value||'';}
+$('historyDate').max=todayKey;$('historyDate').onchange=()=>changeDay($('historyDate').value);$('prevDay').onclick=()=>changeDay(shiftDate(dayKey,-1));$('nextDay').onclick=()=>changeDay(shiftDate(dayKey,1));$('goToday').onclick=()=>changeDay(todayKey);$('savedDates').onchange=()=>changeDay($('savedDates').value);$('period').onchange=()=>renderPeriod();
+const foods = [['Riso bianco cotto',130,2.7,28.2,0.3],['Pasta secca',350,12,72,1.5],['Pasta cotta',158,5.8,30.9,0.9],['Petto di pollo cotto',165,31,0,3.6],['Uovo intero',143,12.6,0.7,9.5],['Yogurt greco 0%',59,10,3.6,0.4],['Banana',89,1.1,22.8,0.3],['Mela',52,0.3,13.8,0.2],['Fiocchi di avena',389,16.9,66.3,6.9],['Pane integrale',247,13,41,3.4],['Olio di oliva',884,0,0,100],['Mandorle',579,21.2,21.6,49.9],['Patate bollite',87,1.9,20.1,0.1],['Salmone cotto',206,22,0,12],['Lenticchie cotte',116,9,20,0.4],['Latte parzialmente scremato',46,3.3,4.8,1.6],['Tonno al naturale sgocciolato',116,26,0,1],['Broccoli cotti',35,2.4,7.2,0.4],['Ricotta vaccina',146,8.8,3.5,10.9],['Cioccolato fondente',598,7.8,45.9,42.6]];
+foods.forEach((f,i)=>$('food').add(new Option(f[0],String(i))));
+function calcFood(){if($('food').value==='')return; const f=foods[Number($('food').value)],g=Number($('grams').value); if(!Number.isFinite(g)||g<=0){['mealKcal','mealProtein','mealCarbs','mealFat'].forEach(id=>$(id).value='');return;} $('mealName').value=f[0]+' · '+g+' g'; ['mealKcal','mealProtein','mealCarbs','mealFat'].forEach((id,i)=>$(id).value=(f[i+1]*g/100).toFixed(1));}
+$('food').onchange=calcFood; $('grams').oninput=calcFood;
+function preferences(){const p=data.settings||{time:'',meal:''}; $('habitTime').textContent=p.time||'Da definire';$('habitMeal').textContent=p.meal||'Da definire';$('settingTime').value=p.time||'';$('settingMeal').value=p.meal||'';$('wodTime').value=p.time||'';}
+$('saveSettings').onclick=()=>{data.settings={time:$('settingTime').value,meal:$('settingMeal').value};preferences();save();};
+$('exportData').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=key+'-'+todayKey+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+$('importData').onchange=async()=>{try{const candidate=JSON.parse(await $('importData').files[0].text());const num=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0; if(!candidate||!candidate.days||typeof candidate.days!=='object'||Array.isArray(candidate.days)||!Object.values(candidate.days).every(d=>d&&Array.isArray(d.meals)&&Array.isArray(d.wods)&&d.meals.every(m=>m&&typeof m.name==='string'&&num(m.kcal)&&num(m.protein)&&(m.carbs==null||num(m.carbs))&&(m.fat==null||num(m.fat)))&&d.wods.every(w=>w&&typeof w.name==='string'&&typeof w.time==='string'&&num(w.duration)&&typeof w.feel==='string')&&(d.weight==null||num(d.weight))&&(d.burn==null||num(d.burn))))throw Error('Formato non valido');if(!confirm('Sostituire tutti i dati? Esporta prima un backup dei dati attuali.'))return;candidate.days[dayKey]||={meals:[],wods:[],weight:null,burn:null,checkin:null};data=candidate;preferences();loadFields();save();alert('Backup ripristinato.');}catch(e){alert('Backup non valido o non leggibile.');}finally{$('importData').value='';}};
+function save(){localStorage.setItem(key,JSON.stringify(data));render();}
+function render(){
+  $('historyDate').value=dayKey;$('nextDay').disabled=dayKey>=todayKey;$('dateNotice').textContent=dayKey===todayKey?'Stai visualizzando oggi.':'Stai modificando una giornata precedente: '+dayKey+'. Ogni nuovo dato sarà salvato in questa data.';$('todayText').textContent=new Date(dayKey+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('savedDates').replaceChildren(new Option('Seleziona',''));Object.keys(data.days).sort().reverse().filter(k=>k<=todayKey).forEach(k=>$('savedDates').add(new Option(k,k)));$('savedDates').value=dayKey;
+  const d=day(), kcal=d.meals.reduce((s,x)=>s+x.kcal,0), protein=d.meals.reduce((s,x)=>s+x.protein,0);
+  $('intake').textContent=kcal.toLocaleString('it-IT'); $('protein').textContent=protein.toLocaleString('it-IT')+' g';
+  ['carbs','fat'].forEach(id=>{const known=d.meals.filter(m=>m[id]!=null);$(id).textContent=known.reduce((sum,m)=>sum+m[id],0).toLocaleString('it-IT',{maximumFractionDigits:1})+' g'+(known.length<d.meals.length?'*':'');});
+  $('burn').textContent=d.burn==null?'Da inserire':d.burn.toLocaleString('it-IT');
+  $('weightMetric').textContent=d.weight==null?'-- kg':d.weight.toFixed(1)+' kg';
+  $('mealList').innerHTML=d.meals.length?d.meals.map((m,i)=>`<div class="entry"><div><strong>${esc(m.name)}</strong><small>${esc(m.type)} · ${m.kcal} kcal · ${m.protein} g proteine · ${m.carbs??"—"} g carboidrati · ${m.fat??"—"} g grassi</small></div><div><button class="secondary small" onclick="editMeal(${i})">Modifica</button> <button class="secondary small" onclick="removeMeal(${i})">Elimina</button></div></div>`).join(''):'<p class="muted">Non hai ancora registrato pasti.</p>';
+  $('wodList').innerHTML=d.wods.length?d.wods.map((w,i)=>`<div class="entry"><div><strong>${esc(w.name)}</strong><small>${esc(w.time)} · ${w.duration||0} min · ${esc(w.feel)}</small></div><div><button class="secondary small" onclick="editWod(${i})">Modifica</button> <button class="secondary small" onclick="removeWod(${i})">Elimina</button></div></div>`).join(''):'<p class="muted">Nessun WOD registrato per questa giornata.</p>';
+  $('fastStatus').textContent=data.fastStart?'Digiuno iniziato: '+new Date(data.fastStart).toLocaleString('it-IT'):'Nessun digiuno in corso.';
+  $('startFast').disabled=$('endFast').disabled=dayKey!==todayKey;renderPeriod();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.removeMeal=i=>{if(confirm('Eliminare questo pasto?')){day().meals.splice(i,1);save();}}; window.removeWod=i=>{if(confirm('Eliminare questo allenamento?')){day().wods.splice(i,1);save();}};
+function ask(label,old,optional=false){const raw=prompt(label,old??'');if(raw===null)throw 'cancel';if(optional&&raw.trim()==='')return null;const n=Number(raw.replace(',','.'));if(!raw.trim()||!Number.isFinite(n)||n<0)throw 'invalid';return n;}
+function askText(label,old){const v=prompt(label,old??'');if(v===null)throw 'cancel';if(!v.trim())throw 'invalid';return v.trim();}
+window.editMeal=i=>{const m=day().meals[i];try{const next={...m,name:askText('Nome del pasto',m.name),type:askText('Momento del pasto',m.type),kcal:ask('Calorie',m.kcal),protein:ask('Proteine (g)',m.protein),carbs:ask('Carboidrati (g), vuoto se sconosciuti',m.carbs,true),fat:ask('Grassi (g), vuoto se sconosciuti',m.fat,true)};day().meals[i]=next;save();}catch(e){if(e!=='cancel')alert('Valore non valido: nessuna modifica salvata.');}};
+window.editWod=i=>{const w=day().wods[i];try{const next={...w,name:askText('Allenamento',w.name),time:askText('Orario',w.time),duration:ask('Durata (minuti)',w.duration),feel:askText('Sensazioni',w.feel)};day().wods[i]=next;save();}catch(e){if(e!=='cancel')alert('Valore non valido: nessuna modifica salvata.');}};
+function renderPeriod(){const count=Number($('period').value),start=shiftDate(dayKey,1-count),rows=Object.entries(data.days).filter(([k])=>k>=start&&k<=dayKey).sort(([a],[b])=>a.localeCompare(b)),meals=rows.flatMap(([k,d])=>d.meals),wods=rows.flatMap(([k,d])=>d.wods.map(w=>({...w,date:k}))),weights=rows.filter(([k,d])=>Number.isFinite(d.weight)),fmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:1});const total=k=>fmt(meals.reduce((a,m)=>a+(m[k]??0),0))+(meals.some(m=>m[k]==null)?' *':'');$('periodSummary').innerHTML=`<p class="muted">${start} — ${dayKey}</p><p>Giorni con pasti: ${rows.filter(([k,d])=>d.meals.length).length} · Pasti: ${meals.length} · Allenamenti: ${wods.length}</p><p>Calorie registrate: ${total('kcal')} kcal<br>Proteine: ${total('protein')} g · Carboidrati: ${total('carbs')} g · Grassi: ${total('fat')} g</p><p>Durata allenamenti: ${fmt(wods.reduce((a,w)=>a+w.duration,0))} min</p>`;$('periodWods').innerHTML=wods.length?wods.map(w=>`<div class="entry"><div>${esc(w.date)} · ${esc(w.name)}<small>${esc(w.time)} · ${w.duration} min · ${esc(w.feel)}</small></div></div>`).join(''):'<p class="muted">Nessun allenamento registrato.</p>';const fasts=(data.fasts||[]).filter(f=>f.date>=start&&f.date<=dayKey);$('periodFasts').innerHTML=fasts.length?fasts.map(f=>`<p>${esc(f.date)} · ${fmt(f.hours)} ore</p>`).join(''):'<p class="muted">Nessun digiuno concluso registrato.</p>';if(!weights.length){$('weightChart').textContent='Nessuna rilevazione nel periodo.';return;}const lo=Math.min(...weights.map(([k,d])=>d.weight))-.5,hi=Math.max(...weights.map(([k,d])=>d.weight))+.5;const pts=weights.map(([k,d])=>[35+((Date.parse(k)-Date.parse(start))/86400000)/(count-1)*280,105-(d.weight-lo)/(hi-lo)*85]);$('weightChart').innerHTML=`<svg viewBox="0 0 340 135" style="width:100%;max-width:520px" role="img" aria-label="Grafico peso"> <text x="0" y="15" fill="#b9acba" font-size="10">${fmt(hi)}</text><text x="0" y="110" fill="#b9acba" font-size="10">${fmt(lo)}</text><path d="M35 10 V105 H315" fill="none" stroke="#706070"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#f08ab8" stroke-width="2"/>${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#f08ab8"/>`).join('')}<text x="35" y="125" fill="#b9acba" font-size="10">${start.slice(5)}</text><text x="315" y="125" fill="#b9acba" font-size="10" text-anchor="end">${dayKey.slice(5)}</text></svg><p>${weights.map(([k,d])=>`${esc(k)}: ${fmt(d.weight)} kg`).join(' · ')}</p>`;}
+
+$('addMeal').onclick=()=>{const name=$('mealName').value.trim(),ids=['mealKcal','mealProtein','mealCarbs','mealFat'],v=ids.map(id=>$(id).value===''?null:Number($(id).value));if(!name||v[0]==null||v[1]==null||v.some(x=>x!=null&&(!Number.isFinite(x)||x<0))||($('food').value!==''&&Number($('grams').value)<=0)){alert('Inserisci nome, quantità e valori validi.');return;}ensureDay().meals.push({name,type:$('mealType').value,kcal:v[0],protein:v[1],carbs:v[2],fat:v[3]});['mealName','grams','food',...ids].forEach(id=>$(id).value='');save();};
+$('addWod').onclick=()=>{let name=$('wodName').value.trim();if(!name){alert('Inserisci il nome dell’allenamento.');return;}ensureDay().wods.push({name,time:$('wodTime').value,duration:Number($('wodDuration').value)||0,feel:$('wodFeel').value});$('wodName').value='';$('wodDuration').value='';save();};
+$('saveMetrics').onclick=()=>{let w=$('weight').value,b=$('burnInput').value;if([w,b].some(v=>v!==''&&(!Number.isFinite(Number(v))||Number(v)<0))){alert('Valori non validi.');return;}const d=ensureDay();d.weight=w===''?null:Number(w);d.burn=b===''?null:Number(b);save();};
+$('startFast').onclick=()=>{if(!data.fastStart)data.fastStart=new Date().toISOString();save();};
+$('endFast').onclick=()=>{if(!data.fastStart){alert('Non risulta un digiuno in corso.');return;}let hours=(Date.now()-new Date(data.fastStart).getTime())/36e5;alert('Digiuno terminato. Durata: '+hours.toFixed(1)+' ore.');(data.fasts ||= []).push({date:todayKey,start:data.fastStart,end:new Date().toISOString(),hours});data.fastStart=null;save();};
+$('deleteCheckin').onclick=()=>{if(day().checkin&&confirm('Eliminare il check-in della giornata?')){ensureDay().checkin=null;loadFields();save();}};
+$('saveCheckin').onclick=()=>{ensureDay().checkin={energy:$('energy').value,recovery:$('recovery').value,notes:$('notes').value};save();alert('Check-in salvato.');};
+preferences();
+loadFields();
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

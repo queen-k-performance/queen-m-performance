@@ -1,0 +1,1 @@
+Versione 2.1: seleziona una data nello storico per consultare o modificare i dati. Backup JSON compatibili con la versione 2. Conserva i backup privati, mai su GitHub. Testare sui dispositivi prima dell’uso.
